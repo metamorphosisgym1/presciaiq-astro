@@ -45,12 +45,12 @@
     },
     {
       "source": "/industries/trades",
-      "destination": "/services/ai-software-development/",
+      "destination": "/insights/ai-tools-trades-businesses-australia/",
       "statusCode": 301
     },
     {
       "source": "/industries/trades/",
-      "destination": "/services/ai-software-development/",
+      "destination": "/insights/ai-tools-trades-businesses-australia/",
       "statusCode": 301
     },
     {
@@ -420,12 +420,12 @@
     },
     {
       "source": "/answers/how-to-use-ai-for-small-business-australia",
-      "destination": "/answers/what-is-predictive-ai/",
+      "destination": "/insights/best-ai-tools-small-business-australia/",
       "statusCode": 301
     },
     {
       "source": "/answers/how-to-use-ai-for-small-business-australia/",
-      "destination": "/answers/what-is-predictive-ai/",
+      "destination": "/insights/best-ai-tools-small-business-australia/",
       "statusCode": 301
     },
     {
@@ -930,12 +930,12 @@
     },
     {
       "source": "/answers/what-is-operational-intelligence-australia",
-      "destination": "/services/ai-software-development/",
+      "destination": "/insights/what-is-operational-intelligence-platform/",
       "statusCode": 301
     },
     {
       "source": "/answers/what-is-operational-intelligence-australia/",
-      "destination": "/services/ai-software-development/",
+      "destination": "/insights/what-is-operational-intelligence-platform/",
       "statusCode": 301
     },
     {
