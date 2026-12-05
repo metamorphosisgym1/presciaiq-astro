@@ -73,7 +73,8 @@ const resolvedCanonical = new URL(
 
 
     <!-- SEO: Primary Meta Tags -->
-    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+    <!-- 6 Dec 2026: whole site noindex, PresciaIQ moving to presciaiq.ai (no 301). Undo: PresciaIQ/site-changes/2026-12-06-sitewide-noindex.patch -->
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "noindex, follow"} />
     <meta name="language" content="en-AU" />
     <link rel="canonical" href={resolvedCanonical} />
     <link rel="alternate" hreflang="en-AU" href={resolvedCanonical} />
