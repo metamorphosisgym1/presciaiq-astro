@@ -169,10 +169,17 @@ const schema = {
             </div>
 
             <form
-              action="/thank-you/"
-              method="GET"
+              id="contact-form"
+              action="https://api.web3forms.com/submit"
+              method="POST"
               class="space-y-5 relative z-10"
             >
+              <!-- Sends to Web3Forms (same access key as the audit popup and intake quiz, delivers to sales@). Was GET to /thank-you/, which sent nothing (fixed 10 Dec 2026). -->
+              <input type="hidden" name="access_key" value="fd818bb1-e5a7-4519-873e-68ba8725be59" />
+              <input type="hidden" name="subject" value="New contact form enquiry (www.presciaiq.com.au)" />
+              <input type="hidden" name="from_name" value="PresciaIQ Contact Form" />
+              <input type="hidden" name="redirect" value="https://www.presciaiq.com.au/thank-you/" />
+              <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
               <!-- Field: Name -->
               <div>
                 <label class="block text-xs font-mono text-[#8FAF8F] mb-1.5 uppercase tracking-wider">
@@ -272,7 +279,7 @@ const schema = {
                   Submit Strategy Briefing Request →
                 </button>
                 <p class="text-[10px] font-mono text-[#8FAF8F] text-center mt-3">
-                  Encrypted transmission. Australian data sovereignty guaranteed. No third-party marketing.
+                  Sent encrypted. We never pass your details to marketers.
                 </p>
               </div>
             </form>
@@ -282,4 +289,30 @@ const schema = {
       </div>
     </section>
   </main>
+<script>
+  // Contact form: send by fetch so the Layout Web3Forms hook fires generate_lead, then show /thank-you/ with no details in the URL.
+  // Without JS the form posts straight to Web3Forms, which redirects to /thank-you/.
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm instanceof HTMLFormElement) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = contactForm.querySelector('button[type="submit"]');
+      if (btn instanceof HTMLButtonElement) btn.disabled = true;
+      try {
+        const data = Object.fromEntries(new FormData(contactForm).entries());
+        delete data.redirect;
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const out = await res.json();
+        if (!out.success) throw new Error(out.message || 'failed');
+        window.location.href = '/thank-you/';
+      } catch {
+        contactForm.submit();
+      }
+    });
+  }
+</script>
 </Layout>
