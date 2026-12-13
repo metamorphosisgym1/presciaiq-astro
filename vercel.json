@@ -14,6 +14,26 @@
       "permanent": true
     },
     {
+      "source": "/lp/ai-visibility-report/book/",
+      "destination": "https://www.presciaiq.ai/lp/ai-visibility-report/book/",
+      "permanent": false
+    },
+    {
+      "source": "/lp/ai-visibility-report/book",
+      "destination": "https://www.presciaiq.ai/lp/ai-visibility-report/book/",
+      "permanent": false
+    },
+    {
+      "source": "/lp/ai-visibility-report/",
+      "destination": "https://www.presciaiq.ai/lp/ai-visibility-report/",
+      "permanent": false
+    },
+    {
+      "source": "/lp/ai-visibility-report",
+      "destination": "https://www.presciaiq.ai/lp/ai-visibility-report/",
+      "permanent": false
+    },
+    {
       "source": "/reaction-tax-calculator",
       "destination": "/ai-roi-calculator/",
       "statusCode": 301
